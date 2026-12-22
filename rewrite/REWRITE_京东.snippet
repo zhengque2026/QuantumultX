@@ -16,6 +16,6 @@
 ^https://api\.m\.jd\.com/client\.action url jsonjq-response-body 'if has("popMessage") then .popMessage=0 | .popASwitch=0 | .areaPopSwitch=0 else . end'
 
 # 京东: 清理开屏广告、首页推广楼层、物流横幅、我的页面弹窗及推广卡片
-^https:\/\/api\.m\.jd\.com\/client\.action url script-response-body 京东.js
+^https:\/\/api\.m\.jd\.com\/client\.action url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/%E4%BA%AC%E4%B8%9C.js
 
 hostname = api.m.jd.com, m*.360buyimg.com, img*.360buyimg.com, storage.360buyimg.com
