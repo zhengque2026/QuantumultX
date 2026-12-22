@@ -44,15 +44,15 @@ host, t-ads.xiaohongshu.com, reject
 ^https?://ci\.xiaohongshu\.com/system_config/watermark(\?.*)?$ url reject-img
 
 # 脚本只留跨请求缓存的下载/画质逻辑 (jq 做不到): 图片/视频信息流存无水印地址, 保存时替换
-^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/(imagefeed|feed|live_photo/save)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/%E5%B0%8F%E7%BA%A2%E4%B9%A6.js
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/(imagefeed|feed|live_photo/save)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/小红书.js
 
-^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/videofeed(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/%E5%B0%8F%E7%BA%A2%E4%B9%A6.js
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/videofeed(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/小红书.js
 
-^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/video/save(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/%E5%B0%8F%E7%BA%A2%E4%B9%A6.js
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/video/save(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/小红书.js
 
 # 评论区 live 图/视频下载缓存 (原规则缺失, 脚本里有分支却永远触发不了)
-^https?://edith\.xiaohongshu\.com/api/sns/v\d+/note/comment/(list|sub_comments)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/%E5%B0%8F%E7%BA%A2%E4%B9%A6.js
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/note/comment/(list|sub_comments)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/小红书.js
 
-^https?://edith\.xiaohongshu\.com/api/sns/v\d+/interaction/comment/video/download(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/%E5%B0%8F%E7%BA%A2%E4%B9%A6.js
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/interaction/comment/video/download(\?.*)?$ url script-response-body https://raw.githubusercontent.com/zhengque2026/QuantumultX/main/scripts/小红书.js
 
 hostname = edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com
