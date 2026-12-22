@@ -1,0 +1,48 @@
+# 美柚去广告 (2026-12-20 Joe 原规则 + 抓包修订, 纯 reject/jq)
+# host 开头的是分流规则, 进 [filter_local]; ^http 开头的是重写规则
+
+host, mgo.seeyouyima.com, reject
+
+host, ad.seeyouyima.com, reject
+
+host, ad-logs.seeyouyima.com, reject
+
+host, ab.seeyouyima.com, reject
+
+host, jingqi.youzibuy.com, reject
+
+host, tequan.seeyouyima.com, reject
+
+host, circle.seeyouyima.com, reject
+
+# 配置批量接口
+^https://config-service\.seeyouyima\.com/api/configs/batch(\?.*)?$ url reject-200
+
+# 广告位/广告配置 (原规则只拦 getad, config 还在下发广告开关; 两者原响应都是对象)
+^https://axxd\.xmseeyouyima\.com/(v1/getad|config)(\?.*)?$ url reject-dict
+
+# 开屏素材/广告位列表 (原响应是数组, 不能用 reject-dict 回 {}, 回空数组)
+^https://axxd\.xmseeyouyima\.com/(pregetad|ad/positions)(\?.*)?$ url jsonjq-response-body '[]'
+
+# 开屏广告图 (抓包里是 https, 所以 sc 要进 hostname; 若哪天变 http 明文则可去掉)
+^https://sc\.seeyouyima\.com/eimg/adimg/ url reject-img
+
+# 通用配置
+^https://common\.seeyouyima\.com/v\d+/conf_list(\?.*)?$ url reject
+
+# 启动页广告配置 (configs 多路复用, 只删 launch_page)
+^https://config-service\.seeyouyima\.com/api/configs(\?.*)?$ url jsonjq-response-body 'if type == "object" and (.data|type) == "object" and (.data.meetyou_app_setting|type) == "object" then .data.meetyou_app_setting |= del(.launch_page) else . end'
+
+# 顶部弹窗
+^https://sub\.seeyouyima\.com/api/v3/top_popups(\?.*)?$ url jsonjq-response-body '{"code":0,"message":"","data":{}}'
+
+# 我的页 VIP 推广
+^https://sub\.seeyouyima\.com/v\d+/sub/my_vip(\?.*)?$ url jsonjq-response-body 'if type == "object" and (.data|type) == "object" then .data = {} else . end'
+
+# 我的页圈子入口
+^https://users\.seeyouyima\.com/v\d+/wo(\?.*)?$ url jsonjq-response-body 'if type == "object" and (.data|type) == "object" then del(.data.circle) else . end'
+
+# 圈子推荐活动卡
+^https://circle\.xmseeyouyima\.com/v\d+/feeds_recommend(\?.*)?$ url jsonjq-response-body 'if type == "object" and (.data|type) == "object" then del(.data.activity_card) else . end'
+
+hostname = config-service.seeyouyima.com, axxd.xmseeyouyima.com, sub.seeyouyima.com, common.seeyouyima.com, users.seeyouyima.com, circle.xmseeyouyima.com, sc.seeyouyima.com

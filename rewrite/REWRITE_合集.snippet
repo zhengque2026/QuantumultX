@@ -1,0 +1,32 @@
+// 方太幸福家
+hostname = hsadmin.fotile.com
+^https:\/\/hsadmin\.fotile\.com\/fotilestyle-happylife\/api\/open\/m\/(?:app\/startup|adver\/content\/code\?code=app-(?:tab2-bubble|login-banner|my-banner))$ url jsonjq-response-body 'if (.data | type)=="object" and (.data.data | type)=="array" then .data.data=[] elif .data!=null then .data=null else . end'
+
+// 海尔智家
+hostname = m.ehaier.com
+https://m.ehaier.com/advert url reject-dict
+
+// 12123
+hostname = gab.122.gov.cn
+https://gab.122.gov.cn/eapp/m/sysquery/adver url reject-dict
+
+// 多点
+hostname= download.dmallcdn.com
+^https?:\/\/download.dmallcdn.com.*.jpg url reject-200
+https://download.dmallcdn.com/aladdin url reject-200
+https://download.dmallcdn.com/marketing/game-activity-web.+.png url reject-200
+
+// 网上国网
+hostname = csc-service.sgcc.com.cn
+https://csc-service.sgcc.com.cn.*/emss-pfa-appset-front url reject-200
+
+// 北京交通
+hostname = wx.jtw.beijing.gov.cn
+https://wx.jtw.beijing.gov.cn/static/AdConfigIOS.json url reject-200
+
+// 北京一卡通
+hostname = appprod.bmac.com.cn
+^https?:\/\/appprod\.bmac\.com\.cn\/wolf-adplatform\/advertise\/app\/getresources url reject-dict
+
+// 不背单词
+http://img\.beingfine\.cn/.*webp url reject-dict

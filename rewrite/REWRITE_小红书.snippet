@@ -1,0 +1,58 @@
+// Rules
+host, gslb.xiaohongshu.com, reject
+host, ads-img-al.xhscdn.com, reject
+host, ads-img-qc.xhscdn.com, reject
+host, ads-video-al.xhscdn.com, reject
+host, ads-video-qc.xhscdn.com, reject
+host, t-ads.xiaohongshu.com, reject
+
+// Rewrite
+# 小红书去广告净化 (2026-12-20 修订: 清理类改 jq, 脚本只留下载/画质的跨请求缓存逻辑)
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/search/banner_list(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data|type)=="object" then .data={} else . end'
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/search/hot_list(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data.items?|type)=="array" then .data.items=[] else . end'
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/search/hint(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data.hint_words?|type)=="array" then .data.hint_words=[] else . end'
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/search/trending(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data|type)=="object" then .data |= ((if type=="object" and (.queries|type)=="array" then .queries=[] else . end)|(if type=="object" and (.hint_word|type)=="object" then .hint_word={} else . end)) else . end'
+
+^https?://(so|edith)\.xiaohongshu\.com/api/sns/v\d+/search/notes(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data.items?|type)=="array" then .data.items |= map(select(type=="object" and .model_type=="note")) else . end'
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/system_service/config(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data|type)=="object" then .data |= del(.app_theme,.loading_img,.splash,.store) else . end'
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/system_service/splash_config(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data.ads_groups?|type)=="array" then .data.ads_groups |= map(if type=="object" then .start_time=3818332800|.end_time=3818419199|(if type=="object" and (.ads|type)=="array" then .ads |= map(if type=="object" then .start_time=3818332800|.end_time=3818419199 else . end) else . end) else . end) else . end'
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/note/widgets(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data|type)=="object" then .data |= del(.cooperate_binds,.generic,.note_next_step,.widget_list) else . end'
+
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/homefeed(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data|type)=="array" then .data |= map(select(type!="object" or (.model_type!="live_v2" and .model_type!="flashnews_card" and (has("ads_info")|not) and (has("card_icon")|not) and ((.note_attributes//[])|if type=="array" then index("goods")==null else true end))) | if type=="object" then del(.related_ques) else . end) else . end'
+
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/followfeed(\?.*)?$ url jsonjq-response-body 'if type=="object" and (.data.items?|type)=="array" then .data.items |= map(select(type!="object" or .recommend_reason!="recommend_user")) else . end'
+
+# 以下 reject 保留原样 (锚定补全)
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/surprisebox/(get_style|open|submit_action)(\?.*)?$ url reject-dict
+
+^https?://www\.xiaohongshu\.com/api/marketing/box/trigger(\?.*)?$ url reject-dict
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/note/guide(\?.*)?$ url reject-dict
+
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/guide/user_banner(\?.*)?$ url reject-dict
+
+^https?://www\.xiaohongshu\.com/api/sns/(v\d+/ads/resource|v\d+/hey/\w+/hey_gallery)(\?.*)?$ url reject-dict
+
+^https?://ci\.xiaohongshu\.com/system_config/watermark(\?.*)?$ url reject-img
+
+# 脚本只留跨请求缓存的下载/画质逻辑 (jq 做不到): 图片/视频信息流存无水印地址, 保存时替换
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/(imagefeed|feed|live_photo/save)(\?.*)?$ url script-response-body 小红书.js
+
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/videofeed(\?.*)?$ url script-response-body 小红书.js
+
+^https?://(edith|rec|www)\.xiaohongshu\.com/api/sns/v\d+/note/video/save(\?.*)?$ url script-response-body 小红书.js
+
+# 评论区 live 图/视频下载缓存 (原规则缺失, 脚本里有分支却永远触发不了)
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/note/comment/(list|sub_comments)(\?.*)?$ url script-response-body 小红书.js
+
+^https?://edith\.xiaohongshu\.com/api/sns/v\d+/interaction/comment/video/download(\?.*)?$ url script-response-body 小红书.js
+
+hostname = edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com

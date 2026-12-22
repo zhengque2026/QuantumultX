@@ -1,0 +1,29 @@
+# MissAV 去广告 (2026-12-22)
+# host-suffix 开头的是分流规则, 必须进 [filter_local]; ^https 开头的是重写规则
+host-suffix, xxxvjmp.com, reject
+host-suffix, myavlive.com, reject
+host-suffix, xlivrdr.com, reject
+host-suffix, magsrv.com, reject
+host-suffix, tsyndicate.com, reject
+host-suffix, sunnycloudstone.com, reject
+host-suffix, snaptrckr.fun, reject
+host-suffix, saawsedge.com, reject
+host-suffix, mavrtracktor.com, reject
+host-suffix, mayzaent.com, reject
+host-suffix, storagexhd.com, reject
+host-suffix, rallytrck.website, reject
+host-suffix, greentrafsa.com, reject
+host-suffix, fozekikikiminu.com, reject
+host-suffix, es344.com, reject
+host-suffix, ec424.com, reject
+host-suffix, pxltag.com, reject
+host-suffix, uuidksinc.net, reject
+host-suffix, medialhot.shop, reject
+host-suffix, partwithner.com, reject
+host-suffix, fourhoi.com, direct
+host-suffix, surrit.com, direct
+
+# 页面 CSS 注入: 覆盖首页/列表/详情 (原规则只匹配详情页, 首页弹窗容器没被隐藏)
+^https://missav\.ai/(?:dm\d+/)?cn(?:/[^\/?#]*)?\/?(?:\?[^#]*)?$ html url-and-header response-body (?i)</head> response-body <style>a[href^='https://theporndude.com'],a[href*='mycomic'],a[href*='myavlive'],a[href*='bit.ly'],a[href*='/vip'],img[src*='.gif'],iframe[src*='ads'],div[style*='z-index: 1001'],div[style*='z-index:1001'],ul.space-y-2.mb-4.ml-4.list-disc.text-nord14,div.space-y-5.mb-5,div.under_player,div[style="width: 300px; height: 250px;"],div:has(>iframe),div:has(>a>iframe),div:has(>div>iframe),div.fixed.right-2.bottom-2{display:none!important;pointer-events:none!important}body{overflow-x:hidden!important}</style><script>(function(){window.open=function(){return null;};})();</script></head>
+
+hostname = missav.ai

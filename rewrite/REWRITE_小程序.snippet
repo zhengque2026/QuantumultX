@@ -1,0 +1,40 @@
+// 北京题库
+hostname = www.jingshibang.com
+^https?:\/\/www\.jingshibang\.com\/api\/(store\/setdownload|product\/sendmail\?.*|products\?.*|product\/detail\/.*) url jsonjq-response-body '.status |= 200 | .price |= "0.00"'
+
+// etc
+hostname = gw.etczs.net
+^https?:\/\/gw\.etczs\.net\/api\/marketing\/marketing_plan\/release\/get url jsonjq-response-body '.data |= with_entries(select(.key == "194"))'
+
+// 九阳
+hostname = aiot.joyoung.com
+^https:\/\/aiot\.joyoung\.com\/rms\/business\/v3\/app\/api\/banner\/query\/list url jsonjq-response-body '.data=[]'
+
+// 麦当劳
+hostname = api.mcd.cn
+https://api.mcd.cn/bff/portal/richpop/ url reject-dict
+
+// 顺丰
+hostname = ucmp.sf-express.com
+^https:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query url reject-dict
+
+// EMS
+hostname = ec.ems.com.cn
+https://ec.ems.com.cn/ecr-exp-web/adPlatform url reject-dict
+
+// 携程旅行
+hostname = m.ctrip.com
+^https:\/\/m\.ctrip\.com\/restapi\/soa2\/13916 url reject-dict
+
+// 云快充
+hostname = hanguw.ykccn.com
+^https://hanguw\.ykccn\.com/api/guz/app/index/listAds(\?.*)?$ url jsonjq-response-body '{"resultCode":"0","resultDesc":"成功","data":[]}'
+^https://hanguw\.ykccn\.com/api/guz/app/index/queryEnterpriseWeChatConfig(\?.*)?$ url jsonjq-response-body '{"resultCode":"0","resultDesc":"成功","data":null}'
+
+# 成长任务营销卡片
+^https://hanguw\.ykccn\.com/api/guz/app/marketing/user-growth-task/detail(\?.*)?$ url jsonjq-response-body '{"resultCode":"0","resultDesc":"成功","data":null}'
+
+// 易捷加油
+hostname = ne.gdsz.sinopec.com, ocrifs.ejoy.sinopec.com
+https://ne.gdsz.sinopec.com/gateway/api/.+./appAdvertising url reject-dict
+https://ocrifs.ejoy.sinopec.com/advertitfs/advert url reject-dict

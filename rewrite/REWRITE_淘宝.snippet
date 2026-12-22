@@ -1,0 +1,26 @@
+// Rules
+host, hudong.alicdn.com, reject
+host, unidesk.alicdn.com, reject
+host, ossgw.alicdn.com, reject
+host, atoken.m.taobao.com, direct
+host, adashx.m.taobao.com, reject
+host, h-adashx.ut.taobao.com, reject
+host, adashbc.ut.taobao.com, reject
+host, adashxgc.ut.taobao.com, reject
+host, mtl.alibaba-inc.com, reject
+host-suffix, tanx.com, reject
+
+// rewrite
+hostname = heic.alicdn.com, poplayer.template.alibaba.com, gw.alicdn.com
+
+// 开屏和二次进入广告
+^http:\/\/.+\/amdc\/mobileDispatch %E6%B7%98%E5%AE%9D url-and-header reject
+https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 url reject-dict
+
+
+// 去除弹窗和广告
+^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json$ url reject-dict
+
+^https:\/\/poplayer\.template\.alibaba\.com\/popcdn\/\d+\/config\.json url jsonjq-response-body 'del(.res.images,.res.videos,.res.resources,.mainRes.images,.mainRes.videos,.mainRes.resources) | .enable=false'
+
+^https?:\/\/gw\.alicdn\.com\/imgextra\/i\d+\/[^\/]+_!!\d+-\d+-tps-(720-1280|1080-1920|1125-1602|1242-2208)\.(jpg|png|jpeg)_[^\/]+\.webp url reject-dict

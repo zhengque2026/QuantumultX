@@ -1,0 +1,47 @@
+// Rules
+
+# Missav
+host-suffix, xxxvjmp.com, reject
+host-suffix, myavlive.com, reject
+host-suffix, xlivrdr.com, reject
+host-suffix, magsrv.com, reject
+host-suffix, tsyndicate.com, reject
+host-suffix, sunnycloudstone.com, reject
+host-suffix, snaptrckr.fun, reject
+host-suffix, saawsedge.com, reject
+host-suffix, mavrtracktor.com, reject
+host-suffix, mayzaent.com, reject
+host-suffix, storagexhd.com, reject
+host-suffix, rallytrck.website, reject
+host-suffix, greentrafsa.com, reject
+host-suffix, fozekikikiminu.com, reject
+host-suffix, es344.com, reject
+host-suffix, ec424.com, reject
+host-suffix, pxltag.com, reject
+host-suffix, uuidksinc.net, reject
+host-suffix, medialhot.shop, reject
+host-suffix, partwithner.com, reject
+host-suffix, fourhoi.com, direct
+host-suffix, surrit.com, direct
+
+# cool18
+host, ad.parkvv.com, reject
+host-suffix, cool18.com, proxy
+
+# 黄果
+host-suffix, huangguoai.com, proxy
+
+// Rewrite
+
+# Missav
+hostname = missav.ai
+^https://missav\.ai/(?:dm\d+/)?cn(?:/[^\/?#]*)?\/?(?:\?[^#]*)?$ html url-and-header response-body (?i)</head> response-body <style>a[href^='https://theporndude.com'],a[href*='mycomic'],a[href*='myavlive'],a[href*='bit.ly'],a[href*='/vip'],img[src*='.gif'],iframe[src*='ads'],div[style*='z-index: 1001'],div[style*='z-index:1001'],ul.space-y-2.mb-4.ml-4.list-disc.text-nord14,div.space-y-5.mb-5,div.under_player,div[style="width: 300px; height: 250px;"],div:has(>iframe),div:has(>a>iframe),div:has(>div>iframe),div.fixed.right-2.bottom-2{display:none!important;pointer-events:none!important}body{overflow-x:hidden!important}</style><script>(function(){window.open=function(){return null;};})();</script></head>
+
+# 黄果短剧
+hostname = huangguoai.com
+^https:\/\/huangguoai\.com html url-and-header response-body (?i)<\/head> response-body <style>html,body{overflow-y:auto!important;position:static!important;top:auto!important;height:auto!important;min-height:100%!important}.hg-hero,.hg-ssp-slot,.hg-ssp-pause,.home-popup,[data-home-popup],.hg-fab__dlwrap{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}</style></head>
+
+# 91porna
+hostname = 91porna.com
+# 91porna - 隐藏弹窗、播放器悬浮/暂停广告与横幅
+^https:\/\/91porna\.com\/ html url-and-header response-body (?i)<\/head> response-body <style>.ssp-layout,.ssp-overlay-popup,.ssp-overlay-popup-slot,.ssp-player-ads,[data-ssp-style-role=player-overlay-card],[data-ssp-style-role=player-inline-pause],.ai-list-banner,.ai-list-ad-icons,[data-ssp-modal-root],[data-ssp-sdk-fullscreen],[data-ssp-sdk-popup-overlay],.modal-backdrop,#tip_modal,.dx-overlay{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}body.modal-open{overflow:auto!important}</style></head>

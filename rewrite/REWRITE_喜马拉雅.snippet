@@ -1,0 +1,56 @@
+// rules
+host, gslbali.ximalaya.com, reject
+
+hostname = *.ximalaya.com,gslbali.ximalaya.com, 101.91.134.*, 101.91.133.* , 101.91.135.* 
+// 屏蔽
+^https?:\/\/.*\.ximalaya.com\/discovery-feed\/focus\/queryF url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/mobile-playpage\/view\/ url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/chaos-notice-web\/v1\/message\/preview\/list url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/social-web\/bottomTabs\/dynamicEntrance\/status url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/(dog-portal\/checkOld|(child-mobile\/child|aged-mobile\/aged)\/mode\/query) url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/discovery-feed\/isShowUserGiftPendant url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/mobile-user\/unread url reject-dict
+
+^https?:\/\/.*\.ximalaya.com/mobile-user/minorProtection/pop url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/collector\/xl\/v\d url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/butler-portal\/versionCheck url reject-dict
+
+^https?:\/\/(adse\.wsa|adse|adbehavior|xdcs-collector)\.ximalaya.com\/.* url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/mobile\/discovery\/v\d\/location url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/(hub\/)?hotWord url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/(hub\/)?hotWordBillboard url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/(hub)?guideWord url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/api\/v\d\/adRealTime url reject-dict
+
+^https?:\/\/.*\.ximalaya.com\/ting\/(loading|feed|home)? url reject-dict
+
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommendContentV\d\/ url reject-dict
+
+
+// jq重写
+^https?:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/mix\/ url jsonjq-response-body '.heData |= map(select(.item.list[].bizType != "SceneListenCard"))'
+
+^https?:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-category\/customCategories\/ url jsonjq-response-body '.categoryList |= map(.itemList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))) | .customCategoryList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))'
+
+^https?:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? url jsonjq-response-body 'del(.json.ad, .json.toc)'
+
+^https?:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/nexus-web\/v\d\/tabs\/customTabs\? url jsonjq-response-body '.data.feedTabs |= map(select(.name != "大赛"))'
+
+^https?:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ url jsonjq-response-body 'del(.data.playpage.resourceMap.defaultResource, .data.playpage.resourceMap.playPageTip)'
+
+^https?:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ url jsonjq-response-body 'del(.data.freeListenV2)'
+
+^https?:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ url jsonjq-response-body '.data.serviceModule.entrances |= map(select(.name == "全部服务"))'
